@@ -18,6 +18,9 @@ CLAUDE.md
 node_modules/
 npm-debug.log*
 
+# Zwischenspeicher von wrangler (entsteht beim Ausrollen zu Cloudflare)
+.wrangler/
+
 # Java / Spring Boot (spätere Ausbaustufe)
 target/
 *.class
