@@ -8,7 +8,7 @@ Ein Wortratespiel auf Deutsch und Englisch: Errate das 5-Buchstaben-Wort in
 - ⬜ **grau** – Buchstabe kommt nicht vor (oder nicht so oft: Rätst du zwei M
   und das Wort hat nur eins, wird das zweite M grau)
 
-**Live:** https://woerdle.tourelleworks.de
+**Live:** https://wortsuchspiel.tourelleworks.de
 
 ## Funktionen
 
@@ -35,14 +35,15 @@ eigenen Domain ausgeliefert (und nicht unter einem Unterpfad).
 ├── style.css           # gesamtes Styling
 ├── app.js              # Spiel-Logik (Eingabe, Anzeige, Tagesrätsel, Sprachen)
 ├── evaluate.js         # Farbvergabe für einen Rateversuch (ohne Zugriff auf die Seite)
+├── move.js             # Umzug von der alten Adresse: nimmt Spielstände und Statistik mit
 ├── woerter.js          # deutsche Wortlisten (Ziel- und erlaubte Wörter)
 ├── woerter-en.js       # englische Wortlisten
 ├── manifest.json       # PWA-Manifest (Name, Icons, Startseite)
 ├── service-worker.js   # Offline-Cache und automatische Updates
 ├── zaehler.js          # Aufrufzähler von tourelleworks.de (ohne Cookie)
 ├── fehler.js/.css      # „Fehler melden“ (gleiche Datei in allen TourelleWorks-Apps)
-├── tests/              # automatische Tests (Farbvergabe, Wortlisten)
-├── icons/              # App-Icons, Flaggen, Katzen-Silhouette
+├── tests/              # automatische Tests (Farbvergabe, Wortlisten, Umzug)
+├── icons/              # App-Icons, Flaggen
 ├── wrangler.jsonc      # Cloudflare: Worker nur mit Dateien, eigene Domain
 └── .assetsignore       # was nicht ausgeliefert wird (Tests, README, Konfiguration)
 ```
@@ -70,8 +71,11 @@ Dann http://localhost:8000 öffnen. In WebStorm geht auch: Rechtsklick auf
 ## Deployment
 
 Seit 2026-11-28 ein **Cloudflare-Worker nur mit Dateien** (`wrangler.jsonc`) unter
-`woerdle.tourelleworks.de`; vorher GitHub Pages. Grund: Das Anmelde-Cookie des
+`wortsuchspiel.tourelleworks.de`; vorher GitHub Pages. Grund: Das Anmelde-Cookie des
 TourelleWorks-Kontos gilt für alle `*.tourelleworks.de` und landete bei GitHub.
+
+Die frühere Adresse `woerdle.tourelleworks.de` bleibt bestehen und leitet weiter. Weil
+Spielstände und Statistik im Browser an der Adresse hängen, nimmt `move.js` sie dabei mit.
 
 Ausrollen: `npx wrangler deploy` im Repo-Ordner. Was nicht öffentlich sein soll
 (Tests, README, Konfiguration), steht in `.assetsignore`.

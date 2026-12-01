@@ -10,10 +10,8 @@ const MAX_VERSUCHE = 6;
 const STAT_SCHLUESSEL = "woerdle-statistik";
 const REVEAL_DONE_MS = 1300;  // 5 Felder, je 0,2 s versetzt, jedes dreht sich 0,5 s (siehe style.css)
 const TOAST_MS = 1500;        // so lange bleibt eine Einblendung stehen
-// Die Statistik geht erst auf, wenn die letzte Zeile umgedreht ist und die Einblendung gelesen wurde.
-const STATS_OPEN_DELAY_MS = REVEAL_DONE_MS + TOAST_MS;
 const NEW_DAY_CHECK_MS = 60000;
-const APP_VERSION = "2.20";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
+const APP_VERSION = "2.21";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
 // Unter diesem Namen liegen Tagesspielstand und Tagesstatistik auf den Geräten. Er stammt aus der Zeit
 // mit zwei Modi und bleibt, damit vorhandene Spielstände und Statistiken weiter gefunden werden.
 const DAILY_KEY_PART = "taeglich";
@@ -23,8 +21,6 @@ const TEXTE = {
   de: {
     fill5: "Bitte alle 5 Felder ausfüllen.",
     notinlist: "Dieses Wort ist nicht in der Liste.",
-    // Lob nach einem Sieg, je nach Zahl der Versuche (1 bis 6), wie im Original.
-    praise: ["Genial!", "Großartig!", "Beeindruckend!", "Prima!", "Gut gemacht!", "Puh!"],
     answer: "Lösung: ",
     greetingWon: "Herzlichen Glückwunsch! 🎉", greetingLost: "Danke fürs Spielen!",
     copied: "Ergebnis kopiert! 📋", copyFailed: "Kopieren nicht möglich",
@@ -56,7 +52,6 @@ const TEXTE = {
   en: {
     fill5: "Please fill all 5 boxes.",
     notinlist: "This word is not in the list.",
-    praise: ["Genius!", "Magnificent!", "Impressive!", "Splendid!", "Great!", "Phew!"],
     answer: "Answer: ",
     greetingWon: "Congratulations! 🎉", greetingLost: "Thanks for playing today!",
     copied: "Result copied! 📋", copyFailed: "Could not copy",
@@ -109,7 +104,6 @@ let verlauf = [];
 let eingaben = [];
 let teilenText = "";
 let tagesDatum = "";           // Datum, zu dem das aktuelle Tagesspiel gehört
-let statsOpenTimer = null;     // verzögertes Öffnen des Dialogs nach Spielende
 let countdownTimer = null;     // zählt im Dialog bis zum nächsten Tageswort herunter
 let shownDay = "";             // Tag, an dem das Spiel zuletzt gestartet wurde
 let revealTimers = [];         // warten aufs Aufdecken: Tastenfarben und Spielende-Anzeige
@@ -387,23 +381,13 @@ function spielBeenden(gewonnen) {
   teilenText = baueTeilenText(gewonnen);
   statistikAktualisieren(gewonnen);
   spielSpeichern(gewonnen, true);
-  afterReveal(() => showGameEnd(gewonnen));
-  // Erst öffnen, wenn die letzte Zeile fertig aufgedeckt ist.
-  statsOpenTimer = setTimeout(openStats, STATS_OPEN_DELAY_MS);
+  afterReveal(showGameEnd);
 }
 
-// Wie im Original: Nach einem Sieg ein kurzes Lob, das von der Zahl der Versuche abhängt,
-// nach einer Niederlage nur die Lösung. Wann das nächste Wort kommt, zeigt danach die Statistik.
-function gameEndToast(gewonnen) {
-  if (gewonnen) {
-    return t("praise")[eingaben.length - 1];
-  }
-  return ZIEL;
-}
-
-// Einblendung und Knöpfe kommen erst nach dem Umdrehen, sonst stünde das Ergebnis vor den Farben fest.
-function showGameEnd(gewonnen) {
-  showToast(gameEndToast(gewonnen));
+// Statistik und Knöpfe kommen erst nach dem Umdrehen, sonst stünde das Ergebnis vor den Farben fest.
+// Eine Einblendung gibt es nicht mehr: Glückwunsch bzw. Lösung stehen in der Statistik selbst.
+function showGameEnd() {
+  openStats();
   if (tagesDatum !== heuteText()) {
     // altes Tagesspiel beendet -> heutiges Wort anbieten
     tagesFrageZeigen(t("oldFinished"), t("todayWordBtn"), function () { neuesTageswort(); }, null, null);
@@ -900,10 +884,9 @@ function boardZuruecksetzen() {
   verlauf = [];
   eingaben = [];
 
-  // Beim Wechsel der Sprache darf der Dialog des alten Spiels nicht mehr aufgehen.
-  clearTimeout(statsOpenTimer);
   closeStats();
-  // Dasselbe gilt für alles, was noch aufs Umdrehen wartet: Es würde das neue Spiel einfärben.
+  // Was noch aufs Umdrehen wartet, gehört zum alten Spiel: Es würde das neue Spiel einfärben
+  // oder nach einem Sprachwechsel dessen Statistik öffnen.
   for (const timer of revealTimers) {
     clearTimeout(timer);
   }

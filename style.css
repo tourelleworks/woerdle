@@ -265,18 +265,6 @@ main { min-height: 0; padding: 8px; gap: 2px; justify-content: flex-start; }
   gap: 8px;
 }
 
-/* Weiße Katzen-Silhouette neben den linken Knöpfen, nur Schmuck */
-.katze-ecke {
-  height: 24px;
-  width: auto;
-  margin-left: 4px;
-  pointer-events: none;
-}
-/* Auf Handys reicht der Platz in der Kopfzeile nicht für Knöpfe, Katze und Namen zugleich. */
-@media (max-width: 480px) {
-  .katze-ecke { display: none; }
-}
-
 /* Doppeltipp-Zoom auf dem Handy verhindern */
 body { touch-action: manipulation; }
 .taste, .feld, .modus-knopf, .sprache-knopf, .kopf-knopf, .stats-aktion, .stats-schliessen, .menu-eintrag {

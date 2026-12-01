@@ -11,6 +11,12 @@
     "directory": "./"
   },
   "workers_dev": true,
-  // Eigene Adresse; Cloudflare legt DNS-Eintrag und Zertifikat selbst an.
-  "routes": [{ "pattern": "woerdle.tourelleworks.de", "custom_domain": true }]
+  // Eigene Adressen; Cloudflare legt DNS-Eintrag und Zertifikat selbst an.
+  // Seit v2.21 heißt die Adresse wie das Spiel. Die alte bleibt bestehen und leitet nur weiter:
+  // Spielstände und Statistik liegen im Browser unter der alten Adresse, move.js nimmt sie mit.
+  // Der Name des Workers oben bleibt "woerdle", ein neuer Name wäre für Cloudflare ein neuer Worker.
+  "routes": [
+    { "pattern": "wortsuchspiel.tourelleworks.de", "custom_domain": true },
+    { "pattern": "woerdle.tourelleworks.de", "custom_domain": true }
+  ]
 }

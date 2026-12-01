@@ -1,12 +1,13 @@
 // Service Worker - network-first (automatische Updates, offline via Cache).
 // Spielstände & Statistik liegen in localStorage und werden NIE angefasst.
-const CACHE_VERSION = "woerdle-v33";
+const CACHE_VERSION = "woerdle-v34";
 const DATEIEN = [
   // Die Startadresse ohne Dateinamen ist für den Cache ein eigener Eintrag. Ohne ihn
   // bleibt die Seite offline leer, wenn man sie nach dem ersten Besuch über "/" aufruft.
   "./",
   "index.html",
   "style.css",
+  "move.js",
   "app.js",
   "evaluate.js",
   "woerter.js",
@@ -16,7 +17,6 @@ const DATEIEN = [
   "icons/icon-512.png",
   "icons/flag-de.svg",
   "icons/flag-gb.svg",
-  "icons/cat-silhouette.svg",
   "icons/favicon.svg",
   "icons/favicon-32.png",
 ];
