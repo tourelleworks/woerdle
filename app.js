@@ -11,7 +11,7 @@ const STAT_SCHLUESSEL = "woerdle-statistik";
 const REVEAL_DONE_MS = 1300;  // 5 Felder, je 0,2 s versetzt, jedes dreht sich 0,5 s (siehe style.css)
 const TOAST_MS = 1500;        // so lange bleibt eine Einblendung stehen
 const NEW_DAY_CHECK_MS = 60000;
-const APP_VERSION = "2.21";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
+const APP_VERSION = "2.22";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
 // Unter diesem Namen liegen Tagesspielstand und Tagesstatistik auf den Geräten. Er stammt aus der Zeit
 // mit zwei Modi und bleibt, damit vorhandene Spielstände und Statistiken weiter gefunden werden.
 const DAILY_KEY_PART = "taeglich";
@@ -952,6 +952,10 @@ function spielStarten() {
 // Eine App kann über Nacht offen bleiben, auf dem Handy auch im Hintergrund. Ohne diese Prüfung
 // zeigt sie dann bis zum nächsten Neuladen weiter das Rätsel von gestern.
 function checkForNewDay() {
+  // Während der Weiterleitung auf die andere Adresse wird kein Spiel gestartet (siehe move.js).
+  if (leavingPage) {
+    return;
+  }
   const today = heuteText();
   if (today === shownDay) {
     return;
@@ -1064,16 +1068,21 @@ document.addEventListener("visibilitychange", checkForNewDay);
 window.addEventListener("focus", checkForNewDay);
 window.addEventListener("pageshow", checkForNewDay);
 setInterval(checkForNewDay, NEW_DAY_CHECK_MS);
-// Muss vor spielStarten stehen: Danach liegt schon ein Spielstand im Speicher.
-const firstVisit = isFirstVisit();
-uiTexteSetzen();
-spielStarten();
-// Wie im Original: Neue Spieler sehen zuerst die Anleitung. Wer das heutige Rätsel schon gelöst
-// hat und wiederkommt, sieht gleich die Statistik.
-if (firstVisit) {
-  openHelp();
-} else if (spielVorbei && tagesDatum === heuteText()) {
-  openStats();
+// Leitet move.js gerade auf die andere Adresse weiter, startet hier kein Spiel: Der Browser führt
+// den Rest der Seite bis zum Wechsel noch aus, und ein Start würde schon einen leeren Spielstand
+// speichern. Der stünde dann der Übernahme der alten Stände im Weg.
+if (!leavingPage) {
+  // Muss vor spielStarten stehen: Danach liegt schon ein Spielstand im Speicher.
+  const firstVisit = isFirstVisit();
+  uiTexteSetzen();
+  spielStarten();
+  // Wie im Original: Neue Spieler sehen zuerst die Anleitung. Wer das heutige Rätsel schon gelöst
+  // hat und wiederkommt, sieht gleich die Statistik.
+  if (firstVisit) {
+    openHelp();
+  } else if (spielVorbei && tagesDatum === heuteText()) {
+    openStats();
+  }
 }
 document.getElementById("pwa-status").textContent = "Wortsuchspiel v" + APP_VERSION;
 

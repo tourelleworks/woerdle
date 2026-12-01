@@ -3,7 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadScript } from "./load-script.mjs";
 
-const { collectMoveData, applyMoveData } = loadScript("move.js", ["collectMoveData", "applyMoveData"]);
+const { collectMoveData, applyMoveData, nextMoveStep } =
+  loadScript("move.js", ["collectMoveData", "applyMoveData", "nextMoveStep"]);
+
+const OLD = "https://woerdle.tourelleworks.de";
+const NEW = "https://wortsuchspiel.tourelleworks.de";
 
 // Ein kleiner Ersatz für localStorage mit denselben Funktionen, die move.js benutzt.
 function fakeStorage(entries) {
@@ -63,4 +67,26 @@ test("kaputte oder fremde Daten werden nicht übernommen", () => {
     assert.equal(applyMoveData(storage, text), false, text);
     assert.deepEqual(storage.entries(), {});
   }
+});
+
+test("die alte Adresse schickt immer weiter", () => {
+  assert.equal(nextMoveStep(OLD, "", fakeStorage(OLD_ENTRIES)), "send");
+  assert.equal(nextMoveStep(OLD, "", fakeStorage({})), "send");
+});
+
+test("die neue Adresse übernimmt, wenn Einträge mitkommen", () => {
+  assert.equal(nextMoveStep(NEW, "#umzug=%7B%7D", fakeStorage({})), "receive");
+});
+
+test("die neue Adresse holt die Einträge beim ersten Direktbesuch einmal ab", () => {
+  assert.equal(nextMoveStep(NEW, "", fakeStorage({})), "fetch");
+  // Danach nicht noch einmal, sonst ginge jeder Besuch über die alte Adresse.
+  assert.equal(nextMoveStep(NEW, "", fakeStorage({ "woerdle-umzug-gefragt": "1" })), "none");
+  // Wer hier schon einen Stand hat, braucht nichts abzuholen.
+  assert.equal(nextMoveStep(NEW, "", fakeStorage(OLD_ENTRIES)), "none");
+});
+
+test("lokal und unter anderen Adressen passiert nichts", () => {
+  assert.equal(nextMoveStep("http://localhost:8767", "", fakeStorage({})), "none");
+  assert.equal(nextMoveStep("https://woerdle.hausnr63.workers.dev", "", fakeStorage({})), "none");
 });
