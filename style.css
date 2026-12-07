@@ -479,3 +479,9 @@ body { touch-action: manipulation; }
     gap: 5px;
   }
 }
+
+/* Freiwilliges TourelleWorks-Konto in den Einstellungen (gefüllt von konto-sync.js). */
+.konto-bereich { margin-top: 16px; font-size: 0.9rem; color: var(--text); }
+.konto-bereich .tw-konto__actions { display: grid; gap: 0; }
+.konto-bereich .konto-knopf { margin-top: 0; text-decoration: none; }
+.konto-bereich .konto-knopf + .konto-knopf { border-top: none; }

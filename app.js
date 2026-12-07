@@ -11,7 +11,7 @@ const STAT_SCHLUESSEL = "woerdle-statistik";
 const REVEAL_DONE_MS = 1300;  // 5 Felder, je 0,2 s versetzt, jedes dreht sich 0,5 s (siehe style.css)
 const TOAST_MS = 1500;        // so lange bleibt eine Einblendung stehen
 const NEW_DAY_CHECK_MS = 60000;
-const APP_VERSION = "2.22";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
+const APP_VERSION = "2.24";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
 // Unter diesem Namen liegen Tagesspielstand und Tagesstatistik auf den Geräten. Er stammt aus der Zeit
 // mit zwei Modi und bleibt, damit vorhandene Spielstände und Statistiken weiter gefunden werden.
 const DAILY_KEY_PART = "taeglich";
@@ -254,6 +254,11 @@ function tastendruck(event) {
   }
   // Bei offenem Fenster darf nichts ins Spielfeld getippt werden.
   if (anyDialogOpen()) {
+    return;
+  }
+  // Tasten im Konto-Menü oder Konto-Fenster (menu.js vom Konto, eigener Schatten-Baum) gehören dorthin.
+  // Dessen Dialog findet anyDialogOpen() nicht, weil er im Schatten-Baum liegt.
+  if (event.target instanceof Element && event.target.id === "tw-konto-menu") {
     return;
   }
   const dialog = document.getElementById("stats-dialog");

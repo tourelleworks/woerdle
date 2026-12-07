@@ -31,7 +31,7 @@
     <button id="sprache" class="sprache-knopf" aria-label="Sprache wechseln"><img id="sprache-flagge" alt="" /></button>
   </div>
   <h1><img src="icons/icon-192.png" alt="Logo" class="logo" /> Wortsuchspiel</h1>
-  <!-- Rechts: Statistik und Einstellungen (dort auch „Fehler melden“ und die Versionsnummer). -->
+  <!-- Rechts: Statistik und Einstellungen (dort auch „Fehler melden“, das freiwillige Konto und die Versionsnummer). -->
   <div class="kopf-knoepfe">
     <button id="stats-button" class="kopf-knopf" aria-label="Statistik">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
@@ -97,6 +97,8 @@
       <button id="settings-close" class="stats-schliessen" aria-label="Schließen">×</button>
       <h2 id="settings-title">Einstellungen</h2>
       <button type="button" id="settings-report" class="menu-eintrag" data-fehler-melden="1">Fehler melden</button>
+      <!-- Freiwilliges TourelleWorks-Konto: füllt konto-sync.js (Anmelden, gesichert, zwei Stände wählen). -->
+      <div class="konto-bereich" data-tw-konto data-button-class="menu-eintrag konto-knopf"></div>
       <p class="menu-fuss"><span id="pwa-status">Wortsuchspiel</span><br /><span id="puzzle-number"></span></p>
     </div>
   </dialog>
@@ -113,6 +115,8 @@
   <!-- Reihenfolge wichtig: erst der Umzug von der alten Adresse (bringt die Spielstände mit),
        dann die Wörter, dann die Spiel-Logik. -->
 <script src="move.js"></script>
+<!-- Spielstand freiwillig im TourelleWorks-Konto sichern. Vor app.js, damit es den Stand vom Laden kennt. -->
+<script src="konto-sync.js" data-app="wortsuchspiel" data-prefixes="woerdle-" data-skip="woerdle-umzug-gefragt"></script>
 <script src="woerter.js"></script>
 <script src="woerter-en.js"></script>
 <script src="evaluate.js"></script>
