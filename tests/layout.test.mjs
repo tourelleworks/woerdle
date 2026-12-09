@@ -32,7 +32,7 @@ test("Zoom erlaubt, Seite bis unter die Notch", () => {
 test("Notch-Abstände oben, seitlich und unten", () => {
   assert.match(css, /\.app-header \{\n  padding-top: max\(12px, env\(safe-area-inset-top\)\);/);
   assert.match(css, /main \{\n  padding-bottom: max\(8px, env\(safe-area-inset-bottom\)\);/);
-  assert.match(css, /\.meldung \{\n  top: calc\(66px \+ env\(safe-area-inset-top\)\);/);
+  assert.match(css, /\.meldung \{\n  top: calc\(54px \+ max\(12px, env\(safe-area-inset-top\)\)\);/);
   assert.match(css, /\.kopf-links \{\n  left: max\(10px, env\(safe-area-inset-left\)\);/);
   assert.match(css, /\.kopf-knoepfe \{\n  right: max\(10px, env\(safe-area-inset-right\)\);/);
   assert.match(css, /main \{[^}]*padding-left: max\(8px, env\(safe-area-inset-left\)\);/);

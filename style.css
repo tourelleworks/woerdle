@@ -517,8 +517,9 @@ main {
   padding-left: max(8px, env(safe-area-inset-left));
   padding-right: max(8px, env(safe-area-inset-right));
 }
+/* Die Kopfzeile wächst nur um den Teil des Notch-Abstands, der über ihre 12 px hinausgeht. */
 .meldung {
-  top: calc(66px + env(safe-area-inset-top));
+  top: calc(54px + max(12px, env(safe-area-inset-top)));
 }
 
 /* ---- PC ab 64rem (2.25) ----
@@ -551,6 +552,10 @@ main {
 @media (max-width: 63.99rem), (pointer: coarse) {
   .taste {
     height: clamp(44px, 6.5dvh, 52px);
+  }
+  /* Die Kopfzeile ist mindestens so hoch wie die Knöpfe plus etwas Rand, sonst ragen sie bei 320 px heraus. */
+  .app-header {
+    min-height: 48px;
   }
   .kopf-knopf {
     min-width: 44px;
