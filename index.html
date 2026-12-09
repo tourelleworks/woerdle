@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Zoomen bleibt erlaubt (Barrierefreiheit); den Doppeltipp-Zoom beim schnellen Tippen verhindert touch-action in style.css.
+       viewport-fit=cover: Die Seite reicht bis unter die Notch, die Abstände dafür setzt style.css. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Wortsuchspiel</title>
 
   <!-- Favicon (Tab-Symbol): SVG für moderne Browser, PNG für ältere, die kein SVG-Symbol kennen -->
