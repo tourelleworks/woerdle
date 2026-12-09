@@ -546,45 +546,10 @@ main {
   }
 }
 
-/* ---- Fußzeile am PC, „Über die App“ in den Einstellungen (2.26) ----
-   Wie in den anderen TourelleWorks-Apps: Version, „Fehler melden“, Kontakt, Impressum, Datenschutz.
-   Die Fußzeile steht unter der Tastatur und ist so breit wie sie (650 px), bündig mit den Kopfknöpfen.
-   Leise: kleine graue Schrift wie die Hinweise in den Fenstern, damit sie nicht mit dem Spiel konkurriert. */
-.site-footer {
-  display: none;
-  flex-shrink: 0;
-  color: #a1a1aa;
-  font-size: 0.75rem;
-}
-.site-footer .inner {
-  width: min(650px, calc(100% - 16px));
-  margin: 0 auto;
-  padding: 2px 0 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 20px;
-}
-.footer-app,
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-}
-.footer-nav a {
-  color: inherit;
-  text-underline-offset: 0.15em;
-}
-.site-footer .twf-link:hover,
-.site-footer .twf-link:focus-visible,
-.footer-nav a:hover,
-.footer-nav a:focus-visible {
-  color: var(--text);
-}
-
-/* In den Einstellungen: dieselben Angaben als kleine Links ganz unten, je 44 px hoch zum Antippen. */
+/* ---- Version, „Fehler melden“, Kontakt und Rechtliches in den Einstellungen (2.28) ----
+   Die anderen TourelleWorks-Apps zeigen das am PC in einer Fußzeile. Das Wortsuchspiel ist die Ausnahme
+   (so gewünscht): Es steht auf allen Breiten hier, damit der Spielschirm aufgeräumt bleibt und
+   das Raster die volle Höhe behält. Kleine Links, am Handy je 44 px hoch (siehe Fingerbedienung). */
 .settings-about { margin-top: 12px; }
 .about-links {
   display: flex;
@@ -597,23 +562,13 @@ main {
 .about-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  padding: 4px 0;
   color: inherit;
   text-underline-offset: 0.15em;
 }
 .menu-fuss { margin-top: 4px; }
 .settings-version,
 #puzzle-number { display: block; }
-
-/* Am PC immer die Fußzeile, am Handy die Angaben in den Einstellungen (Cedrics Entscheidung, 2.27).
-   Bei niedrigen Fenstern nimmt die Fußzeile dem Raster Höhe weg, die Felder werden dann etwas kleiner;
-   das ist gewollt. Gescrollt wird trotzdem nie: Das Raster schrumpft, Kopfzeile, Tastatur und Fußzeile nicht.
-   So gibt es die Angaben immer genau an einer Stelle. */
-@media (min-width: 64rem) {
-  .site-footer { display: block; }
-  .settings-about,
-  .settings-version { display: none; }
-}
 
 /* ---- Fingerbedienung (2.25, muss am Ende stehen) ----
    Handy und Tablet: alles mindestens 44 px hoch. Die Tasten bleiben so breit, wie zehn
@@ -664,11 +619,8 @@ main {
   body .twf-form .twf-check {
     min-height: 44px;
   }
-  /* Tablet quer mit Fußzeile: auch deren Links zum Antippen hoch genug. */
-  .site-footer .twf-link,
-  .footer-nav a {
-    display: inline-flex;
-    align-items: center;
+  /* Die kleinen Links unten in den Einstellungen: zum Antippen hoch genug. */
+  .about-link {
     min-height: 44px;
   }
 }
