@@ -475,7 +475,8 @@ body { touch-action: manipulation; }
   .logo { display: none; }
   .app-header h1 {
     letter-spacing: 0;
-    font-size: 0.9rem;
+    /* 0.85rem: Neben den 44-px-Knöpfen bleibt dem Namen bei 320 px nur knapp Platz. */
+    font-size: 0.85rem;
     gap: 5px;
   }
 }
@@ -485,3 +486,132 @@ body { touch-action: manipulation; }
 .konto-bereich .tw-konto__actions { display: grid; gap: 0; }
 .konto-bereich .konto-knopf { margin-top: 0; text-decoration: none; }
 .konto-bereich .konto-knopf + .konto-knopf { border-top: none; }
+
+/* ---- Notch und Home-Leiste (2.25) ----
+   viewport-fit=cover lässt die Seite bis unter Notch und Home-Leiste reichen. Kopfzeile und Tastatur
+   halten davon Abstand, die Einblendung rückt mit der Kopfzeile nach unten. */
+.app-header {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.kopf-links {
+  left: max(10px, env(safe-area-inset-left));
+}
+.kopf-knoepfe {
+  right: max(10px, env(safe-area-inset-right));
+}
+/* Die Knöpfe sind über die ganze Kopfzeile mittig gesetzt. Mit Notch-Abstand oben rücken sie um die
+   Hälfte davon nach unten, sonst stünden sie höher als der Titel und näher an der Notch. */
+.kopf-links,
+.kopf-knoepfe {
+  top: calc(50% + (max(12px, env(safe-area-inset-top)) - 12px) / 2);
+}
+/* Hinweis bei zwei Spielständen (vom Konto-Skript eingefügt): über der Home-Leiste halten.
+   „body“ davor, weil das Skript seine eigenen Regeln erst später in die Seite setzt. */
+body .tw-konto-banner {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+}
+main {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
+/* Die Kopfzeile wächst nur um den Teil des Notch-Abstands, der über ihre 12 px hinausgeht. */
+.meldung {
+  top: calc(54px + max(12px, env(safe-area-inset-top)));
+}
+
+/* ---- PC ab 64rem (2.25) ----
+   Der Bildschirm hat Höhe genug: größere Felder, eine breitere Tastatur mit höheren Tasten.
+   Die Kopfknöpfe stehen über den Rändern der Tastatur statt in den Bildschirmecken,
+   so bleibt alles zusammen in der Mitte. */
+@media (min-width: 64rem) {
+  :root { --cell-max: 80px; }
+  .tastatur {
+    max-width: 650px;
+  }
+  .tasten-reihe { gap: 6px; }
+  .taste {
+    height: clamp(48px, 7dvh, 60px);
+    font-size: 1.15rem;
+  }
+  .taste-breit { font-size: 1.05rem; }
+  .taste-enter { font-size: 0.85rem; }
+  .kopf-links {
+    left: max(10px, calc(50% - 325px));
+  }
+  .kopf-knoepfe {
+    right: max(10px, calc(50% - 325px));
+  }
+}
+
+/* ---- Fingerbedienung (2.25, muss am Ende stehen) ----
+   Handy und Tablet: alles mindestens 44 px hoch. Die Tasten bleiben so breit, wie zehn
+   nebeneinander Platz haben; das ist die eine Ausnahme. */
+@media (max-width: 63.99rem), (pointer: coarse) {
+  .taste {
+    height: clamp(44px, 6.5dvh, 52px);
+  }
+  /* Die Kopfzeile ist mindestens so hoch wie die Knöpfe plus etwas Rand, sonst ragen sie bei 320 px heraus. */
+  .app-header {
+    min-height: 48px;
+  }
+  .kopf-knopf {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Die Flagge bleibt klein mit Rahmen (sichtbar 28 px hoch), ihre Trefffläche wächst unsichtbar auf 46 px. */
+  .sprache-knopf {
+    position: relative;
+  }
+  .sprache-knopf::after {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+  .kopf-links,
+  .kopf-knoepfe {
+    gap: 6px;
+  }
+  .modus-knopf {
+    min-height: 44px;
+  }
+  .stats-schliessen {
+    top: 2px;
+    right: 2px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .menu-eintrag,
+  .stats-aktion {
+    min-height: 44px;
+  }
+  /* „Fehler melden“-Fenster (gemeinsame Datei der Website): dessen Knöpfe sind dort etwas kleiner.
+     „body“ davor, weil fehler.css nach dieser Datei geladen wird. */
+  body .twf-buttons button,
+  body .twf-form .twf-check {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .kopf-links,
+  .kopf-knoepfe {
+    gap: 2px;
+  }
+  /* Bei 2 px Abstand reicht die Trefffläche der Flagge seitlich nur bis zur Mitte der Lücke. */
+  .sprache-knopf::after {
+    inset: -9px -1px;
+  }
+}
+/* Mit 44-px-Knöpfen links und rechts stieße der Name bis etwa 400 px Breite samt Logo an die Knöpfe
+   (gemessen bei 361 und 375 px). Ohne das kleine Logo bleibt überall Abstand. */
+@media (max-width: 400px) {
+  .logo { display: none; }
+}
+/* Knapp über 360 px (dort greift noch die größere Schrift) etwas kleiner, damit Luft zu den Knöpfen bleibt. */
+@media (min-width: 361px) and (max-width: 400px) {
+  .app-header h1 { font-size: 1rem; }
+}
