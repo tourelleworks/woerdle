@@ -605,10 +605,11 @@ main {
 .settings-version,
 #puzzle-number { display: block; }
 
-/* Die Fußzeile nimmt Höhe weg. Sie kommt nur, wenn das Raster trotzdem seine vollen 80-px-Felder behält
-   (gemessen: ab 800 px Fensterhöhe). Darunter würde sie die Felder verkleinern, dann bleiben die Angaben
-   wie am Handy in den Einstellungen. So gibt es sie immer genau an einer Stelle. */
-@media (min-width: 64rem) and (min-height: 50rem) {
+/* Am PC immer die Fußzeile, am Handy die Angaben in den Einstellungen (Cedrics Entscheidung, 2.27).
+   Bei niedrigen Fenstern nimmt die Fußzeile dem Raster Höhe weg, die Felder werden dann etwas kleiner;
+   das ist gewollt. Gescrollt wird trotzdem nie: Das Raster schrumpft, Kopfzeile, Tastatur und Fußzeile nicht.
+   So gibt es die Angaben immer genau an einer Stelle. */
+@media (min-width: 64rem) {
   .site-footer { display: block; }
   .settings-about,
   .settings-version { display: none; }
