@@ -1,4 +1,4 @@
-// Tests für die Fußzeile am PC und „Über die App“ in den Einstellungen (2.26). Starten im Repo-Ordner mit: node --test
+// Tests für die Fußzeile am PC und „Über die App“ in den Einstellungen (2.26, seit 2.27 am PC immer). Starten im Repo-Ordner mit: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -63,9 +63,11 @@ test("Einstellungen: dieselben Angaben unten, nichts doppelt", () => {
   assert.doesNotMatch(html, /Cedric/);
 });
 
-test("Fußzeile nur am PC mit genug Höhe, sonst die Angaben in den Einstellungen", () => {
+test("Fußzeile am PC immer (ohne Höhen-Bedingung), am Handy die Angaben in den Einstellungen", () => {
   assert.match(block(css, ".site-footer {"), /display: none;/);
-  const shown = block(css, "@media (min-width: 64rem) and (min-height: 50rem) {");
+  // Es gibt zwei Blöcke mit dieser Bedingung (Layout 2.25 und Fußzeile); gemeint ist der nach dem Fußzeilen-Kommentar.
+  const shown = block(css.slice(css.indexOf("Am PC immer die Fußzeile")), "@media (min-width: 64rem) {");
+  assert.doesNotMatch(css, /min-height: 50rem/);
   assert.match(shown, /\.site-footer \{ display: block; \}/);
   assert.match(shown, /\.settings-about,\n  \.settings-version \{ display: none; \}/);
   // Breite wie die Tastatur, damit sie bündig mit den Kopfknöpfen steht.
