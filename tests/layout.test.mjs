@@ -33,6 +33,12 @@ test("Notch-Abstände oben, seitlich und unten", () => {
   assert.match(css, /\.app-header \{\n  padding-top: max\(12px, env\(safe-area-inset-top\)\);/);
   assert.match(css, /main \{\n  padding-bottom: max\(8px, env\(safe-area-inset-bottom\)\);/);
   assert.match(css, /\.meldung \{\n  top: calc\(66px \+ env\(safe-area-inset-top\)\);/);
+  assert.match(css, /\.kopf-links \{\n  left: max\(10px, env\(safe-area-inset-left\)\);/);
+  assert.match(css, /\.kopf-knoepfe \{\n  right: max\(10px, env\(safe-area-inset-right\)\);/);
+  assert.match(css, /main \{[^}]*padding-left: max\(8px, env\(safe-area-inset-left\)\);/);
+  // Kopfknöpfe rücken mit dem Notch-Abstand nach unten, auf Höhe des Titels.
+  assert.match(css, /top: calc\(50% \+ \(max\(12px, env\(safe-area-inset-top\)\) - 12px\) \/ 2\);/);
+  assert.match(css, /body \.tw-konto-banner \{\n  bottom: max\(12px, env\(safe-area-inset-bottom\)\);/);
 });
 
 test("PC ab 64rem: Felder 80 px, Tastatur 650 px, Kopfknöpfe über der Tastatur", () => {
@@ -50,11 +56,17 @@ test("Fingerbedienung 44 px am Dateiende", () => {
   const rest = css.slice(touch.end).trim();
   // Danach folgt nur noch der kleine Block für ganz schmale Handys.
   assert.ok(rest.startsWith("@media (max-width: 360px) {"), "Touch-Block steht (fast) zuletzt");
+  // Danach nur noch Kopfzeilen-Feinheiten für schmale Handys, keine Tippgrößen.
+  // (nur Eigenschaften am Zeilenanfang, nicht die Bedingungen der @media-Köpfe)
+  assert.doesNotMatch(rest, /\n\s+(min-height|min-width|height):/);
+  assert.match(rest, /@media \(max-width: 400px\) \{\n  \.logo \{ display: none; \}/);
   assert.match(touch.body, /\.taste \{\n    height: clamp\(44px, 6\.5dvh, 52px\);/);
   assert.match(touch.body, /\.kopf-knopf \{\n    min-width: 44px;\n    min-height: 44px;/);
   assert.match(touch.body, /\.sprache-knopf::after \{/);
   assert.match(touch.body, /\.modus-knopf \{\n    min-height: 44px;/);
   assert.match(touch.body, /\.stats-schliessen \{[^}]*min-height: 44px;/);
+  assert.match(touch.body, /\.menu-eintrag,\n  \.stats-aktion \{\n    min-height: 44px;/);
+  assert.match(touch.body, /body \.twf-buttons button,\n  body \.twf-form \.twf-check \{\n    min-height: 44px;/);
 });
 
 test("Version und Cache hochgezählt", () => {
