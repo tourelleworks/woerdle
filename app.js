@@ -11,7 +11,7 @@ const STAT_SCHLUESSEL = "woerdle-statistik";
 const REVEAL_DONE_MS = 1300;  // 5 Felder, je 0,2 s versetzt, jedes dreht sich 0,5 s (siehe style.css)
 const TOAST_MS = 1500;        // so lange bleibt eine Einblendung stehen
 const NEW_DAY_CHECK_MS = 60000;
-const APP_VERSION = "2.25";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
+const APP_VERSION = "2.26";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
 // Unter diesem Namen liegen Tagesspielstand und Tagesstatistik auf den Geräten. Er stammt aus der Zeit
 // mit zwei Modi und bleibt, damit vorhandene Spielstände und Statistiken weiter gefunden werden.
 const DAILY_KEY_PART = "taeglich";
@@ -266,8 +266,8 @@ function tastendruck(event) {
   // Ohne das Lösen würde das nächste Enter ihn auslösen und zum Beispiel erneut kopieren.
   if (dialog.contains(document.activeElement)) {
     document.activeElement.blur();
-  } else if (event.key === "Enter" && event.target.tagName === "BUTTON") {
-    // Enter auf einem per Tab gewählten Knopf löst nur diesen Knopf aus, nicht zusätzlich das Raten.
+  } else if (event.key === "Enter" && (event.target.tagName === "BUTTON" || event.target.tagName === "A")) {
+    // Enter auf einem per Tab gewählten Knopf oder Link (Fußzeile) löst nur diesen aus, nicht zusätzlich das Raten.
     return;
   }
   verarbeiteTaste(event.key);
@@ -772,7 +772,10 @@ function uiTexteSetzen() {
   document.getElementById("settings-button").setAttribute("aria-label", t("settings"));
   document.getElementById("settings-close").setAttribute("aria-label", t("close"));
   document.getElementById("settings-title").textContent = t("settings");
-  document.getElementById("settings-report").textContent = t("reportBug");
+  // „Fehler melden“ steht zweimal im Code (Fußzeile am PC, Einstellungen am Handy), sichtbar ist je nur eins.
+  for (const reportButton of document.querySelectorAll("[data-fehler-melden]")) {
+    reportButton.textContent = t("reportBug");
+  }
   document.getElementById("help-button").setAttribute("aria-label", t("help"));
   document.getElementById("help-close").setAttribute("aria-label", t("close"));
   let flagge;
@@ -1061,10 +1064,11 @@ helpDialog.addEventListener("click", (event) => {
 });
 helpDialog.addEventListener("close", checkForNewDay);
 // Maus-Klicks hinterlassen sonst den Fokus auf dem Knopf, und Enter würde ihn erneut auslösen.
+// Links zählen mit: Nach „Impressum“ in der Fußzeile soll Enter wieder raten, nicht die Seite erneut öffnen.
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (button !== null && !anyDialogOpen()) {
-    button.blur();
+  const control = event.target.closest("button, a");
+  if (control !== null && !anyDialogOpen()) {
+    control.blur();
   }
 });
 document.getElementById("sprache").addEventListener("click", spracheUmschalten);
@@ -1089,7 +1093,13 @@ if (!leavingPage) {
     openStats();
   }
 }
-document.getElementById("pwa-status").textContent = "Wortsuchspiel v" + APP_VERSION;
+// Die Version steht in der Fußzeile (PC) und unten in den Einstellungen (Handy).
+function showVersion(text) {
+  for (const versionLabel of document.querySelectorAll("[data-app-version]")) {
+    versionLabel.textContent = text;
+  }
+}
+showVersion("v" + APP_VERSION);
 
 // ------------------------------------------------------------
 // PWA
@@ -1100,7 +1110,7 @@ if ("serviceWorker" in navigator) {
       .register("service-worker.js")
       .then(() => {
         // Das Häkchen zeigt: Der Offline-Speicher ist eingerichtet, das Spiel geht auch ohne Netz.
-        document.getElementById("pwa-status").textContent = "Wortsuchspiel v" + APP_VERSION + " ✓";
+        showVersion("v" + APP_VERSION + " ✓");
       })
       .catch((err) => console.error("Service Worker Fehler:", err));
   });

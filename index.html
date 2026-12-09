@@ -33,7 +33,7 @@
     <button id="sprache" class="sprache-knopf" aria-label="Sprache wechseln"><img id="sprache-flagge" alt="" /></button>
   </div>
   <h1><img src="icons/icon-192.png" alt="Logo" class="logo" /> Wortsuchspiel</h1>
-  <!-- Rechts: Statistik und Einstellungen (dort auch „Fehler melden“, das freiwillige Konto und die Versionsnummer). -->
+  <!-- Rechts: Statistik und Einstellungen (dort das freiwillige Konto; am Handy auch Version, „Fehler melden“, Kontakt und Rechtliches). -->
   <div class="kopf-knoepfe">
     <button id="stats-button" class="kopf-knopf" aria-label="Statistik">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
@@ -70,6 +70,23 @@
     <div id="tastatur" class="tastatur"></div>
   </main>
 
+  <!-- Fußzeile wie bei den anderen TourelleWorks-Apps: links Version und „Fehler melden“, rechts Kontakt
+       und Rechtliches. Nur am PC und nur, wenn die Fensterhöhe reicht (siehe style.css): Sie steht unter
+       der Tastatur und darf das Raster nicht kleiner machen. Sonst stehen dieselben Angaben unten in den Einstellungen. -->
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="footer-app">
+        <span data-app-version>Wortsuchspiel</span>
+        <button type="button" class="twf-link" data-fehler-melden="1">Fehler melden</button>
+      </div>
+      <nav class="footer-nav" aria-label="Kontakt und Rechtliches">
+        <a href="mailto:kontakt@tourelleworks.de">kontakt@tourelleworks.de</a>
+        <a href="https://tourelleworks.de/impressum.html" target="_blank" rel="noopener">Impressum</a>
+        <a href="https://tourelleworks.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
   <!-- Statistik-Dialog: dialog bringt Fokus, Esc-Taste und abgedunkelten Hintergrund schon mit. -->
   <dialog id="stats-dialog" class="stats-dialog" aria-labelledby="stats-title">
     <div class="stats-inhalt">
@@ -98,10 +115,19 @@
     <div class="stats-inhalt">
       <button id="settings-close" class="stats-schliessen" aria-label="Schließen">×</button>
       <h2 id="settings-title">Einstellungen</h2>
-      <button type="button" id="settings-report" class="menu-eintrag" data-fehler-melden="1">Fehler melden</button>
       <!-- Freiwilliges TourelleWorks-Konto: füllt konto-sync.js (Anmelden, gesichert, zwei Stände wählen). -->
       <div class="konto-bereich" data-tw-konto data-button-class="menu-eintrag konto-knopf"></div>
-      <p class="menu-fuss"><span id="pwa-status">Wortsuchspiel</span><br /><span id="puzzle-number"></span></p>
+      <!-- Dieselben Angaben wie in der Fußzeile, für Handy, Tablet und niedrige PC-Fenster (dort ist die
+           Fußzeile aus). Ein kleiner Abschnitt ganz unten, damit er dem Konto nicht die Schau stiehlt. -->
+      <div class="settings-about">
+        <div class="about-links">
+          <button type="button" id="settings-report" class="twf-link about-link" data-fehler-melden="1">Fehler melden</button>
+          <a class="about-link" href="mailto:kontakt@tourelleworks.de">kontakt@tourelleworks.de</a>
+          <a class="about-link" href="https://tourelleworks.de/impressum.html" target="_blank" rel="noopener">Impressum</a>
+          <a class="about-link" href="https://tourelleworks.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>
+        </div>
+      </div>
+      <p class="menu-fuss"><span class="settings-version" data-app-version>Wortsuchspiel</span><span id="puzzle-number"></span></p>
     </div>
   </dialog>
 
