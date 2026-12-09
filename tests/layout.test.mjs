@@ -70,6 +70,6 @@ test("Fingerbedienung 44 px am Dateiende", () => {
 });
 
 test("Version und Cache hochgezählt", () => {
-  assert.match(source("app.js"), /const APP_VERSION = "2\.27";/);
-  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v40";/);
+  assert.match(source("app.js"), /const APP_VERSION = "2\.28";/);
+  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v41";/);
 });
