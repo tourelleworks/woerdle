@@ -70,6 +70,13 @@ test("Fingerbedienung 44 px am Dateiende", () => {
 });
 
 test("Version und Cache hochgezählt", () => {
-  assert.match(source("app.js"), /const APP_VERSION = "2\.28";/);
-  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v41";/);
+  assert.match(source("app.js"), /const APP_VERSION = "2.29";/);
+  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v42";/);
+});
+
+// 2.29: Am iPhone (App vom Home-Bildschirm) war 100dvh zeitweise größer als der Bildschirm, die Tastatur
+// rutschte unten heraus. Der Body hängt darum an allen vier Fensterrändern statt an einer Höhe.
+test("Body füllt das Fenster ohne dvh-Höhe", () => {
+  assert.match(css, /body \{\n  position: fixed;\n  inset: 0;\n  height: auto;/);
+  assert.doesNotMatch(css, /body \{ height: 100dvh;/);
 });

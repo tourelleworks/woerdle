@@ -11,7 +11,7 @@ const STAT_SCHLUESSEL = "woerdle-statistik";
 const REVEAL_DONE_MS = 1300;  // 5 Felder, je 0,2 s versetzt, jedes dreht sich 0,5 s (siehe style.css)
 const TOAST_MS = 1500;        // so lange bleibt eine Einblendung stehen
 const NEW_DAY_CHECK_MS = 60000;
-const APP_VERSION = "2.28";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
+const APP_VERSION = "2.29";   // bei jedem Release hochzählen, zusammen mit CACHE_VERSION im Service Worker
 // Unter diesem Namen liegen Tagesspielstand und Tagesstatistik auf den Geräten. Er stammt aus der Zeit
 // mit zwei Modi und bleibt, damit vorhandene Spielstände und Statistiken weiter gefunden werden.
 const DAILY_KEY_PART = "taeglich";
@@ -1072,6 +1072,20 @@ document.getElementById("sprache").addEventListener("click", spracheUmschalten);
 document.addEventListener("visibilitychange", checkForNewDay);
 window.addEventListener("focus", checkForNewDay);
 window.addEventListener("pageshow", checkForNewDay);
+// iOS lässt die Seite nach der Bildschirmtastatur (z. B. in „Fehler melden“) manchmal ein Stück
+// verschoben stehen. Das Spiel scrollt nie, also zurück an den Anfang, sobald sich das Fenster ändert
+// oder die App wieder nach vorn kommt. (2.29)
+function resetPageScroll() {
+  if (window.scrollX !== 0 || window.scrollY !== 0) {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("resize", resetPageScroll);
+window.addEventListener("pageshow", resetPageScroll);
+document.addEventListener("visibilitychange", resetPageScroll);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", resetPageScroll);
+}
 setInterval(checkForNewDay, NEW_DAY_CHECK_MS);
 // Leitet move.js gerade auf die andere Adresse weiter, startet hier kein Spiel: Der Browser führt
 // den Rest der Seite bis zum Wechsel noch aus, und ein Start würde schon einen leeren Spielstand

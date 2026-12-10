@@ -178,7 +178,17 @@ code {
 
 /* Alles ohne Scrollen auf den Schirm bringen */
 html, body { height: 100%; }
-body { height: 100dvh; overflow: hidden; }
+/* Am iPhone als App vom Home-Bildschirm meldet iOS für 100dvh manchmal mehr Höhe, als zu sehen ist
+   (vor allem nach dem Zurückkehren in die App). Dann rutscht die unten angeheftete Tastatur aus dem Bild.
+   Fest an alle vier Ränder des Fensters gespannt ist der Body genau so groß wie die sichtbare
+   Fläche, ohne dass eine Höhenangabe stimmen muss. Scrollen kann die Seite so auch nicht mehr. (2.29) */
+body {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
 /* Etwas mehr Luft und etwas größere Knöpfe als ganz knapp: Die Kopfzeile soll nicht gedrängt wirken. */
 .app-header { padding: 12px 8px; }
 .app-header h1 { font-size: 1.3rem; }
