@@ -70,8 +70,8 @@ test("Fingerbedienung 44 px am Dateiende", () => {
 });
 
 test("Version und Cache hochgezählt", () => {
-  assert.match(source("app.js"), /const APP_VERSION = "2.29";/);
-  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v42";/);
+  assert.match(source("app.js"), /const APP_VERSION = "2.30";/);
+  assert.match(source("service-worker.js"), /const CACHE_VERSION = "woerdle-v43";/);
 });
 
 // 2.29: Am iPhone (App vom Home-Bildschirm) war 100dvh zeitweise größer als der Bildschirm, die Tastatur
